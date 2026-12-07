@@ -90,7 +90,7 @@ final class PersistenceManager {
         }
     }
 
-    private func saveCoinsToCoreData(_ coins: [RemoteCoin]) {
+    func saveCoinsToCoreData(_ coins: [RemoteCoin]) {
         let fetchRequest: NSFetchRequest<NSManagedObject> = NSFetchRequest(entityName: "StoredCoin")
         do {
             let existing = try context.fetch(fetchRequest)
@@ -113,7 +113,7 @@ final class PersistenceManager {
         print("Saved \(coins.count) coins to Core Data")
     }
 
-    private func fetchStoredCoins() -> [RemoteCoin] {
+    func fetchStoredCoins() -> [RemoteCoin] {
         let request: NSFetchRequest<NSManagedObject> = NSFetchRequest(entityName: "StoredCoin")
         do {
             let storedCoins = try context.fetch(request)
